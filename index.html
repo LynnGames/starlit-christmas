@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Starlit Christmas</title>
+    <meta name="description" content="Decorate your tree. Create your magic. Play a free, cozy 3D Christmas tree decorating game with six festive themes and real-world sizing." />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Starlit Christmas" />
+    <meta property="og:description" content="Decorate your tree. Create your magic." />
+    <meta property="og:image" content="https://lynngames.github.io/starlit-christmas/starlight-cover.jpg" />
+    <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="A golden Christmas tree with a star topper, a white tree skirt and presents under a starry sky." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Starlit Christmas" />
+    <meta name="twitter:description" content="Decorate your tree. Create your magic." />
+    <meta name="twitter:image" content="https://lynngames.github.io/starlit-christmas/starlight-cover.jpg" />
+    <meta name="twitter:image:alt" content="Starlit Christmas cover with a decorated tree under a starry sky." />
+    <link rel="icon" href="./tree.svg" type="image/svg+xml" />
+    <script type="module" crossorigin src="./assets/index-CGUGPqBI.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-B0eQ2tkt.css">
+    <meta property="og:url" content="https://lynngames.github.io/starlit-christmas/" />
+    <link rel="canonical" href="https://lynngames.github.io/starlit-christmas/" />
+  </head>
+  <body>
+    <div id="startup" role="status">Starlit Christmas · Preparing your tree… ／ 正在准备圣诞树…</div>
+    <p id="context-message" role="status">Restoring graphics… If this persists, reopen in Safari or Chrome. ／ 正在恢复画面，如持续无响应，请在系统浏览器重新打开。</p><div id="app">
+      <!-- 3D 渲染画布容器 -->
+      <div id="canvas-container" aria-label="3D 圣诞树画布"></div>
+
+      <svg id="size-guides" aria-hidden="true"></svg>
+      <!-- 顶部悬浮工具栏 -->
+      <header class="top-bar">
+        <div class="brand">
+          <img class="brand-icon" src="./starlit-mark.svg" width="40" height="40" alt="" />
+          <div class="brand-text">
+            <h1 id="brand-name">星光圣诞</h1>
+            <span class="tagline">装点你的圣诞树，创造属于你的魔法。</span>
+          </div>
+        </div>
+
+        <button id="mobile-menu" class="btn" aria-expanded="false">工具</button><div class="top-actions">
+          <span class="stage-badge"><span id="work-name">我的圣诞树</span> · <span id="save-status" role="status">本地作品</span></span>
+          <button id="btn-reset-view" class="btn" type="button" title="恢复默认构图视角">
+            重置视角
+          </button>
+          <button id="btn-toggle-particles" class="btn btn-toggle is-active" type="button" aria-pressed="true" title="开关飘雪与梦幻金粉粒子，便于观察真实树体">
+            粒子特效：开启
+          </button>
+          <button id="btn-toggle-autorotate" class="btn btn-toggle" type="button" aria-pressed="false" title="开启或暂停自动缓慢旋转">
+            自动旋转：关闭
+          </button>
+
+          <span class="divider" aria-hidden="true"></span>
+
+          <button id="undo" class="btn" title="撤销（⌘/Ctrl+Z）" disabled>撤销</button>
+          <button id="redo" class="btn" title="重做（⌘+Shift+Z / Ctrl+Y）" disabled>重做</button>
+          <button id="library" class="btn">作品库</button>
+          <button id="watch" class="btn btn-primary">拍照模式</button>
+          <button id="png-export" class="btn">导出 PNG</button>
+          <button id="language" class="btn" type="button" aria-label="切换语言">中文</button>
+        </div>
+      </header>
+
+      <!-- 左侧装饰品栏（基础布局） -->
+      <aside id="left-panel" class="side-panel left-panel" aria-label="装饰品栏">
+        <div class="panel-header">
+          <div>
+            <h2>装饰品素材栏</h2>
+            <p class="panel-subtitle">拖动素材，挂上树梢</p>
+          </div>
+          <button id="btn-collapse-left" class="icon-btn" type="button" title="收起或展开左侧栏" aria-expanded="true">
+            ‹
+          </button>
+        </div>
+
+        <div class="panel-body">
+          <p id="welcome" hidden>试试拖一个彩球到树上，或在右侧清空装饰，从头开始。</p>
+          <div class="design-modes"><button id="free-mode" aria-pressed="true">自由装饰</button><button id="theme-mode" aria-pressed="false">主题搭配</button></div>
+          <div id="theme-grid"></div><output id="theme-status" aria-live="polite"></output>
+          <div class="category-tabs" aria-label="装饰品分类">
+            <button class="tab-chip is-active" aria-pressed="true">全部</button>
+            <button class="tab-chip">彩球</button><button class="tab-chip">蝴蝶结</button>
+            <button class="tab-chip">挂饰</button><button class="tab-chip">树顶星</button>
+            <button class="tab-chip">灯串</button>
+          </div>
+          <div class="ornament-grid"></div>
+        </div>
+      </aside>
+
+      <!-- 右侧编辑面板（基础布局 + 阶段一场景控制） -->
+      <aside id="right-panel" class="side-panel right-panel" aria-label="编辑面板">
+        <div class="panel-header">
+          <button id="btn-collapse-right" class="icon-btn" type="button" title="收起或展开右侧栏" aria-expanded="true">
+            ›
+          </button>
+          <div>
+            <h2>编辑与场景面板</h2>
+            <p class="panel-subtitle">视角、灯光与属性调节</p>
+          </div>
+        </div>
+
+        <div class="panel-body">
+          <!-- 阶段一可用：视角与氛围控制 -->
+          <details class="panel-section light-settings">
+            <summary>场景与氛围</summary><label id="quality-row">画质<select id="quality"><option value="auto">自动</option><option value="high">高</option><option value="low">低</option></select></label>
+
+            <div class="control-row">
+              <span>场景粒子（飘雪/金粉）</span>
+              <label class="switch">
+                <input id="switch-particles" type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="control-row">
+              <span>自动缓慢旋转</span>
+              <label class="switch">
+                <input id="switch-autorotate" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+
+            <div class="control-block">
+              <div class="control-label-row">
+                <label for="range-warm-light">暖金主光亮度</label>
+                <span id="warm-light-value">100%</span>
+              </div>
+              <input id="range-warm-light" type="range" min="40" max="160" value="100" />
+            </div>
+
+            <button id="btn-panel-reset-view" class="btn btn-secondary btn-full" type="button">
+              重置到默认视角
+            </button>
+          </details>
+
+          <details class="panel-section light-settings" id="stage-settings"><summary>背景与树下布置</summary>
+            <label class="light-row">背景<select id="display-background"><option value="stars">梦幻星空</option><option value="studio">雾蓝摄影棚</option></select></label>
+            <label class="light-row">底座<select id="display-base"><option value="platform">香槟金圆台</option><option value="ivory">白色毛绒树裙</option><option value="velvet">红色刺绣树裙</option></select></label>
+            <div class="light-actions"><label><input type="checkbox" id="display-gifts"> 树下礼物盒</label></div>
+          </details>
+          <details class="panel-section light-settings" id="real-settings"><summary>现实尺寸</summary>
+            <p class="dimension-note">树高从树干底端量至树梢，不含底座和树顶装饰。</p>
+            <label class="light-row">高度预设<select id="tree-preset"><option value="">自定义</option>
+              <option value="90">90 cm</option><option value="120">120 cm</option><option value="150">150 cm</option>
+              <option value="180">180 cm</option><option value="210">210 cm</option><option value="240">240 cm</option></select></label>
+            <label class="light-row">树高（cm）<input id="tree-height" type="number" min="60" max="300" step="any"></label>
+            <label class="light-row">树体造型<select id="tree-shape"><option value="slim">修长型 · 0.45</option><option value="standard">标准型 · 0.60</option><option value="full">丰满型 · 0.75</option><option value="custom">自定义宽度</option></select></label>
+            <label class="light-row">冠宽（cm）<input id="tree-width" type="number" min="10" max="300" step="any"></label>
+            <div class="guide-switches"><label><input type="checkbox" id="showHeight"> 树高线</label><label><input type="checkbox" id="showWidth"> 冠宽线</label><label><input type="checkbox" id="showItem"> 选中挂饰尺寸线</label></div>
+          </details>
+          <details class="panel-section light-settings" id="led-settings">
+            <summary>写实 LED 灯串</summary>
+            <div class="light-actions"><label><input type="checkbox" id="led-enabled"> 点亮灯串</label>
+              <button id="led-add" class="btn">添加</button><button id="led-remove" class="btn">移除</button></div>
+            <p id="strand-stats"></p><p class="dimension-note">长度按三维灯线路径估算，建议购买长度已预留 10%，不含电源引线。</p>
+            <label class="light-row">灯光色彩<select id="led-palette"></select></label>
+            <label class="light-row">自定义颜色<input type="color" id="led-color" value="#ffc46b"></label>
+            <label class="light-row">动态模式<select id="led-mode"><option>常亮</option><option>缓慢呼吸</option><option>柔和闪烁</option></select></label>
+            <div id="led-controls"></div>
+          </details>
+          <details class="panel-section light-settings" id="dust-settings">
+            <summary>梦幻发光粒子</summary>
+            <div class="light-actions"><label><input type="checkbox" id="dream-enabled"> 点亮树上星尘</label></div>
+            <label class="light-row">星尘颜色<input type="color" id="dust-color" value="#ffd080"></label>
+            <div id="dust-controls"></div>
+          </details>
+
+          <!-- 后续阶段预留：装饰统计与选中对象属性 -->
+          <section class="panel-section">
+            <h3>装饰统计</h3>
+            <div class="stat-row">
+              <span>已放置装饰品</span>
+              <strong id="ornament-count">0 件</strong>
+            </div>
+            <div id="type-counts"></div>
+            <button id="clear-all" class="btn btn-secondary btn-full">清空全部装饰</button>
+          </section>
+
+          <section class="panel-section">
+            <h3>选中装饰品属性</h3>
+            <div class="empty-inspector" id="empty-selection">点击树上的装饰品以编辑。</div>
+            <div id="ornament-editor" hidden>
+              <button id="move-item" class="btn">移动挂饰</button><strong id="selected-name"></strong>
+              <label class="light-row" id="ball-presets">直径预设<select id="ball-cm"><option value="">自定义</option><option value="4">4 cm</option><option value="6">6 cm</option><option value="8">8 cm</option><option value="10">10 cm</option><option value="12">12 cm</option></select></label>
+              <label class="light-row"><span id="item-cm-label">尺寸（cm）</span><input id="item-cm" type="number" step="any" min="0.1" max="100"></label>
+              <div class="control-block"><div class="control-label-row"><label for="ball-size">大小</label><output id="size-value"></output></div>
+                <input id="ball-size" type="range" min="60" max="180" step="5"></div>
+              <div class="control-block"><div class="control-label-row"><label for="ball-angle">旋转角度</label><output id="angle-value"></output></div>
+                <input id="ball-angle" type="range" min="-180" max="180" step="5"></div>
+              <button class="btn btn-secondary btn-full" id="remove-ball">删除选中装饰品</button>
+            </div>
+          </section>
+        </div>
+      </aside>
+
+      <!-- 底部操作提示条 -->
+      <div id="placement" hidden>点击树枝放置 <button id="cancel-placement" class="btn">取消</button></div><nav id="mobile-nav"><button data-pane="decorate">自由装饰</button><button data-pane="themes">主题搭配</button><button data-pane="lights">灯光</button><button data-pane="studio">场景</button></nav>
+      <small class="build-version">RC1</small>
+      <div class="bottom-hint">
+        <span id="desktop-hint">拖动旋转 · 滚轮缩放 · 点击挂饰进行编辑</span><span id="narrow-hint">使用桌面浏览器和鼠标，装饰更轻松。</span>
+      </div>
+    </div>
+
+    <div id="watch-tools" hidden><span class="photo-hint">拖动取景 · 滚轮缩放</span><button class="btn" id="photo-export">保存照片</button><button class="btn" id="copy-link">复制游戏链接</button><output id="share-status" role="status"></output><button class="btn" id="watch-rotate" aria-pressed="false">自动旋转</button><button class="btn" id="watch-exit">退出拍照</button></div>
+    <dialog id="work-library" class="work-dialog" aria-labelledby="library-title">
+      <header><h2 id="library-title">作品库</h2><button class="btn" id="library-close">关闭</button></header>
+      <label class="name-field">当前作品名称<input id="title-input" maxlength="80"></label>
+      <div class="work-actions"><button class="btn btn-primary" id="work-save">保存当前作品</button><button class="btn" id="work-rename">重命名</button><button class="btn" id="work-copy">复制</button><button class="btn" id="work-delete">删除</button></div>
+      <h3>本机作品</h3><div id="saved-works"></div>
+      <div class="work-actions"><button class="btn" id="work-new">新建作品</button><button class="btn" id="json-import">导入 JSON</button><button class="btn" id="json-export">导出 JSON</button></div>
+      <input type="file" id="import-file" accept=".json,application/json" hidden><p id="work-message" role="status"></p>
+    </dialog>
+    <dialog id="png-dialog" class="work-dialog" aria-labelledby="png-title"><header><h2 id="png-title">高清图片预览</h2><button class="btn" id="png-close">关闭</button></header>
+      <img id="png-preview" alt="纯三维场景导出预览"><div class="work-actions"><label>图片比例 <select id="png-size"><option value="1920x1080">横版 · 1920 × 1080</option><option value="1080x1920">竖版 · 1080 × 1920</option><option value="1080x1080">方形 · 1080 × 1080</option></select></label><button class="btn btn-primary" id="png-download">下载 PNG</button></div><button class="btn" id="share-image" hidden>分享图片</button><p id="png-message" role="status"></p>
+    </dialog>
+    <dialog id="theme-confirm" aria-labelledby="theme-question"><form method="dialog">
+      <p id="theme-question"></p><div><button value="cancel" class="btn" autofocus>取消</button>
+      <button value="accept" class="btn btn-primary">确认</button></div>
+    </form></dialog>
+  </body>
+</html>
