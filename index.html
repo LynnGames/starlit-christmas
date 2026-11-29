@@ -218,5 +218,19 @@
       <p id="theme-question"></p><div><button value="cancel" class="btn" autofocus>取消</button>
       <button value="accept" class="btn btn-primary">确认</button></div>
     </form></dialog>
+    <!-- Cloudflare Web Analytics -->
+    <script>
+      if (location.origin === 'https://lynngames.github.io' &&
+          ['/starlit-christmas/', '/starlit-christmas/index.html'].includes(location.pathname) &&
+          !document.querySelector('script[data-cf-beacon]')) {
+        const beacon = document.createElement('script');
+        beacon.type = 'module';
+        beacon.async = true;
+        beacon.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+        beacon.setAttribute('data-cf-beacon', '{"token": "8bee7144431940a89c4231af81b67aec"}');
+        document.body.append(beacon);
+      }
+    </script>
+    <!-- End Cloudflare Web Analytics -->
   </body>
 </html>
